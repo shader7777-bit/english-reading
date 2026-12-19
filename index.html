@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英文閱讀 · English Reading</title>
+<meta name="description" content="每天讀一點，單字在文章裡反覆相遇。分級英文閱讀：自然人聲朗讀、逐段導讀、單字與閱讀測驗。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">English Reading</div>
+    <h1>Read a little, every day.<span class="zh">英 文 閱 讀</span></h1>
+    <div class="rule"></div>
+    <p class="lede">每天讀一回合，單字會在文章裡反覆相遇。<br>聽自然人聲朗讀，自己念、自己讀懂，再完成小測驗。</p>
+  </header>
+
+  <main class="list" id="articleList"></main>
+
+  <footer>進度保存在這台裝置的瀏覽器裡，換裝置不會同步。</footer>
+</div>
+
+<script>
+/* 文章登錄表：新增文章時在此加一筆，並同步 data/articles.json。
+   progressKey 為該篇文章頁使用的 localStorage 進度鍵（已完成回合，-1 表示未開始）。 */
+const ARTICLES = [
+  {
+    slug: "wright-brothers",
+    title: "Wilbur and Orville Wright: The First Airplane",
+    titleZh: "萊特兄弟：第一架飛機",
+    hook: "只飛了 12 秒，卻讓人類從此離開地面。",
+    theme: "歷史 · 發明",
+    level: "A2–B1",
+    rounds: 3,
+    paragraphsPerRound: 3,
+    path: "articles/wright-brothers.html",
+    progressKey: "wrightCompletedRoundV2"
+  }
+];
+
+function progressText(a) {
+  let done = -1;
+  try {
+    const v = Number(localStorage.getItem(a.progressKey));
+    if (Number.isFinite(v)) done = v;
+  } catch (e) { /* file:// 等環境可能無法讀取，顯示未開始 */ }
+  if (done >= a.rounds - 1) return "<b>✓ 全部完成</b>";
+  if (done >= 0) return "已完成第 " + (done + 1) + " 回合 · 今日第 " + (done + 2) + " 回合";
+  return "尚未開始 · 今日第 1 回合";
+}
+
+document.getElementById("articleList").innerHTML = ARTICLES.map(a => `
+  <a class="card" href="${a.path}">
+    <p class="en">${a.title}</p>
+    <p class="zh-title">${a.titleZh}</p>
+    <p class="hook">${a.hook}</p>
+    <div class="meta">
+      <span class="tag">${a.level}</span>
+      <span class="tag plain">${a.theme}</span>
+      <span class="tag plain">${a.rounds} 回合 · 每回合 ${a.paragraphsPerRound} 段</span>
+      <span class="progress">${progressText(a)}</span>
+    </div>
+  </a>`).join("");
+</script>
+</body>
+</html>
