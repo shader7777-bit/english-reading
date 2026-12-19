@@ -1,0 +1,38 @@
+:root{
+  --paper:#faf6ef; --card:#fffdf8; --ink:#292524; --muted:#78716c;
+  --accent:#0f766e; --accent-soft:#e6f2f0; --line:#e7ded0;
+  --shadow:0 1px 2px rgba(41,37,36,.04),0 8px 28px rgba(41,37,36,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:56px 24px 72px}
+header{text-align:center;margin-bottom:44px}
+.eyebrow{letter-spacing:.35em;font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;
+  font-size:clamp(38px,7vw,58px);margin:14px 0 6px;letter-spacing:.01em}
+h1 .zh{display:block;font-family:"Noto Serif TC",Georgia,serif;font-size:.52em;margin-top:10px;letter-spacing:.18em}
+.rule{width:56px;height:2px;background:var(--accent);margin:24px auto 0;border-radius:2px}
+.lede{color:var(--muted);margin:18px auto 0;max-width:34em;line-height:1.8;font-size:15px}
+.list{display:grid;gap:18px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-2px);border-color:#d6c9b4;
+  box-shadow:0 2px 4px rgba(41,37,36,.05),0 14px 36px rgba(41,37,36,.09)}
+.card .en{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.3;margin:0}
+.card .zh-title{font-size:17px;font-weight:700;margin:6px 0 0}
+.card .hook{color:var(--muted);line-height:1.75;margin:10px 0 0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.tag{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+  border-radius:999px;padding:3px 11px}
+.tag.plain{color:var(--muted);background:transparent;border:1px solid var(--line)}
+.progress{margin-left:auto;font-size:13px;color:var(--muted)}
+.progress b{color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:48px;line-height:1.8}
+@media (max-width:560px){
+  .wrap{padding:40px 16px 56px}
+  .card{padding:22px 20px}
+  .progress{margin-left:0;width:100%}
+}
