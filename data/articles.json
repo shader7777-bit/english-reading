@@ -1,1 +1,30 @@
-[{"audioDir":"audio/wright-brothers","hook":"只飛了 12 秒，卻讓人類從此離開地面。","level":"A2–B1","paragraphsPerRound":3,"path":"articles/wright-brothers.html","progressKey":"wrightCompletedRoundV2","rounds":3,"slug":"wright-brothers","theme":"歷史 · 發明","title":"Wilbur and Orville Wright: The First Airplane","titleZh":"萊特兄弟：第一架飛機"}]
+[
+  {
+    "audioDir": "audio/wright-brothers",
+    "hook": "只飛了 12 秒，卻讓人類從此離開地面。",
+    "level": "A2–B1",
+    "paragraphsPerRound": 3,
+    "path": "articles/wright-brothers.html",
+    "progressKey": "wrightCompletedRoundV2",
+    "rounds": 3,
+    "slug": "wright-brothers",
+    "theme": "歷史 · 發明",
+    "title": "Wilbur and Orville Wright: The First Airplane",
+    "titleZh": "萊特兄弟：第一架飛機",
+    "series": "飛行系列 第 1 篇"
+  },
+  {
+    "slug": "robert-goddard",
+    "title": "Robert Goddard: The Man Who Launched the First Liquid-Fuel Rocket",
+    "titleZh": "羅伯特・戈達德：發射第一枚液體燃料火箭的人",
+    "hook": "他的火箭只飛了 2.5 秒，報紙笑他想上月球——後來 NASA 用他的名字命名太空中心。",
+    "theme": "飛行 · 發明",
+    "level": "A2–B1",
+    "rounds": 3,
+    "paragraphsPerRound": 3,
+    "path": "articles/robert-goddard.html",
+    "audioDir": "audio/robert-goddard",
+    "progressKey": "goddardCompletedRoundV1",
+    "series": "飛行系列 第 2 篇"
+  }
+]
