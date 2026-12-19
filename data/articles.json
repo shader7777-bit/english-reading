@@ -26,5 +26,19 @@
     "audioDir": "audio/robert-goddard",
     "progressKey": "goddardCompletedRoundV1",
     "series": "飛行系列 第 2 篇"
+  },
+  {
+    "slug": "amelia-earhart",
+    "title": "Amelia Earhart: The First Woman to Fly Alone Across the Atlantic",
+    "titleZh": "愛蜜莉亞・艾爾哈特：第一位獨自飛越大西洋的女性",
+    "hook": "她獨自飛越大西洋，後來在太平洋上空消失——她的飛機至今沒有被找到。",
+    "theme": "飛行 · 歷史",
+    "level": "A2–B1",
+    "rounds": 3,
+    "paragraphsPerRound": 3,
+    "path": "articles/amelia-earhart.html",
+    "audioDir": "audio/amelia-earhart",
+    "progressKey": "ameliaCompletedRoundV1",
+    "series": "飛行系列 第 3 篇"
   }
 ]
