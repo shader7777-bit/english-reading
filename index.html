@@ -35,7 +35,21 @@ const ARTICLES = [
     rounds: 3,
     paragraphsPerRound: 3,
     path: "articles/wright-brothers.html",
-    progressKey: "wrightCompletedRoundV2"
+    progressKey: "wrightCompletedRoundV2",
+    series: "飛行系列 第 1 篇"
+  },
+  {
+    slug: "robert-goddard",
+    title: "Robert Goddard: The Man Who Launched the First Liquid-Fuel Rocket",
+    titleZh: "羅伯特・戈達德：發射第一枚液體燃料火箭的人",
+    hook: "他的火箭只飛了 2.5 秒，報紙笑他想上月球——後來 NASA 用他的名字命名太空中心。",
+    theme: "飛行 · 發明",
+    level: "A2–B1",
+    rounds: 3,
+    paragraphsPerRound: 3,
+    path: "articles/robert-goddard.html",
+    progressKey: "goddardCompletedRoundV1",
+    series: "飛行系列 第 2 篇"
   }
 ];
 
@@ -56,7 +70,8 @@ document.getElementById("articleList").innerHTML = ARTICLES.map(a => `
     <p class="zh-title">${a.titleZh}</p>
     <p class="hook">${a.hook}</p>
     <div class="meta">
-      <span class="tag">${a.level}</span>
+      ${a.series ? `<span class="tag">${a.series}</span>` : ""}
+      <span class="tag plain">${a.level}</span>
       <span class="tag plain">${a.theme}</span>
       <span class="tag plain">${a.rounds} 回合 · 每回合 ${a.paragraphsPerRound} 段</span>
       <span class="progress">${progressText(a)}</span>
