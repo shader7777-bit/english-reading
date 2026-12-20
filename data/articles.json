@@ -40,5 +40,19 @@
     "audioDir": "audio/amelia-earhart",
     "progressKey": "ameliaCompletedRoundV1",
     "series": "飛行系列 第 3 篇"
+  },
+  {
+    "slug": "honeybee-dance",
+    "title": "The Dance That Draws a Map",
+    "titleZh": "蜜蜂的八字舞：一支畫出地圖的舞",
+    "hook": "蜜蜂不會說話，卻能用一支舞告訴同伴：花在哪個方向、離家多遠。",
+    "theme": "生物 · 動物行為",
+    "level": "A2–B1",
+    "rounds": 3,
+    "paragraphsPerRound": 3,
+    "path": "articles/honeybee-dance.html",
+    "audioDir": "audio/honeybee-dance",
+    "progressKey": "honeybeeCompletedRoundV1",
+    "series": "動物怎麼說話 第 1 篇"
   }
 ]
