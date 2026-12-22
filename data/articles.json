@@ -11,7 +11,8 @@
     "theme": "歷史 · 發明",
     "title": "Wilbur and Orville Wright: The First Airplane",
     "titleZh": "萊特兄弟：第一架飛機",
-    "series": "飛行系列 第 1 篇"
+    "series": "飛行系列 第 1 篇",
+    "themeId": "flight"
   },
   {
     "slug": "robert-goddard",
@@ -25,7 +26,8 @@
     "path": "articles/robert-goddard.html",
     "audioDir": "audio/robert-goddard",
     "progressKey": "goddardCompletedRoundV1",
-    "series": "飛行系列 第 2 篇"
+    "series": "飛行系列 第 2 篇",
+    "themeId": "flight"
   },
   {
     "slug": "amelia-earhart",
@@ -39,7 +41,8 @@
     "path": "articles/amelia-earhart.html",
     "audioDir": "audio/amelia-earhart",
     "progressKey": "ameliaCompletedRoundV1",
-    "series": "飛行系列 第 3 篇"
+    "series": "飛行系列 第 3 篇",
+    "themeId": "flight"
   },
   {
     "slug": "honeybee-dance",
@@ -53,7 +56,8 @@
     "path": "articles/honeybee-dance.html",
     "audioDir": "audio/honeybee-dance",
     "progressKey": "honeybeeCompletedRoundV1",
-    "series": "動物怎麼說話 第 1 篇"
+    "series": "動物怎麼說話 第 1 篇",
+    "themeId": "animals"
   },
   {
     "slug": "ant-trails",
@@ -67,7 +71,8 @@
     "path": "articles/ant-trails.html",
     "audioDir": "audio/ant-trails",
     "progressKey": "antTrailsCompletedRoundV1",
-    "series": "動物怎麼說話 第 2 篇"
+    "series": "動物怎麼說話 第 2 篇",
+    "themeId": "animals"
   },
   {
     "slug": "dolphin-whistles",
@@ -81,6 +86,7 @@
     "path": "articles/dolphin-whistles.html",
     "audioDir": "audio/dolphin-whistles",
     "progressKey": "dolphinCompletedRoundV1",
-    "series": "動物怎麼說話 第 3 篇"
+    "series": "動物怎麼說話 第 3 篇",
+    "themeId": "animals"
   }
 ]
