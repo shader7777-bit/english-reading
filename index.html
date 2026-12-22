@@ -18,9 +18,21 @@
 
   <main id="view"></main>
 
-  <footer>進度保存在這台裝置的瀏覽器裡，換裝置不會同步。</footer>
+  <details class="parent-zone" id="parent-zone">
+    <summary>家長區</summary>
+    <p class="parent-note">勾選要清除進度的課，按「清除所選進度」後，本機與雲端同步記憶都會清除，其他裝置下次開啟也會跟著清除。</p>
+    <div id="parent-list"></div>
+    <div class="parent-actions">
+      <button type="button" id="parent-clear-btn" disabled>清除所選進度</button>
+      <span class="sync-status" id="parent-sync-status"></span>
+    </div>
+  </details>
+
+  <footer>進度會同步到雲端，換裝置也接得上。<span class="sync-status" id="sync-status"></span></footer>
 </div>
 
+<script src="assets/sync-config.js"></script>
+<script src="assets/sync.js"></script>
 <script>
 /* 文章登錄表：新增文章時在此加一筆（themeId 對應下方 THEMES 主題），並同步 data/articles.json。
    progressKey 為該篇文章頁使用的 localStorage 進度鍵（已完成回合，-1 表示未開始）。 */
@@ -211,8 +223,49 @@ function render() {
     <div class="list">${themeArticles(theme).map(articleCard).join("")}</div>`;
 }
 
+function parentProgressLabel(a) {
+  const done = completedRound(a);
+  if (done >= a.rounds - 1) return "全部完成";
+  if (done >= 0) return "已完成第 " + (done + 1) + " 回合";
+  return "尚未開始";
+}
+
+function renderParent() {
+  const list = document.getElementById("parent-list");
+  if (!list) return;
+  list.innerHTML = ARTICLES.map(a => `
+    <label class="parent-row">
+      <input type="checkbox" class="parent-check" value="${a.progressKey}" data-title="${a.titleZh}">
+      <span class="parent-title">${a.titleZh}</span>
+      <span class="parent-progress">${parentProgressLabel(a)}</span>
+    </label>`).join("");
+  const btn = document.getElementById("parent-clear-btn");
+  const updateBtn = () => {
+    btn.disabled = !list.querySelector(".parent-check:checked");
+  };
+  list.querySelectorAll(".parent-check").forEach(cb => cb.addEventListener("change", updateBtn));
+  updateBtn();
+}
+
+document.getElementById("parent-clear-btn").addEventListener("click", () => {
+  const checked = Array.from(document.querySelectorAll(".parent-check:checked"));
+  if (!checked.length) return;
+  const titles = checked.map(cb => "・" + cb.dataset.title).join("\n");
+  if (!confirm("確定要清除以下課的進度嗎？\n" + titles + "\n\n清除會同步到雲端，其他裝置也會跟著清除。")) return;
+  const keys = checked.map(cb => cb.value);
+  if (window.EnglishReadingSync) {
+    window.EnglishReadingSync.clearProgress(keys);
+  } else {
+    keys.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  }
+  render();
+  renderParent();
+});
+
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+window.addEventListener("english-reading-sync", () => { render(); renderParent(); });
 render();
+renderParent();
 </script>
 </body>
 </html>
