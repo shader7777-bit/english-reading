@@ -80,7 +80,7 @@ footer .sync-status{margin-left:8px}
 
 /* 文章選單小照片：左圖右文，手機改上圖下文 */
 .article-card{display:flex;gap:22px;align-items:center}
-.card-thumb{flex:0 0 210px;width:210px;aspect-ratio:3/2;object-fit:cover;
+.card-thumb{flex:0 0 210px;width:210px;height:140px;aspect-ratio:3/2;object-fit:cover;align-self:center;
   border-radius:12px;border:1px solid var(--line);background:var(--accent-soft)}
 .card-main{flex:1;min-width:0}
 @media (max-width:640px){
