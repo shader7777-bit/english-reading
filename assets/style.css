@@ -36,3 +36,25 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:48px;line-
   .card{padding:22px 20px}
   .progress{margin-left:0;width:100%}
 }
+
+/* 主題首頁：先選主題，再看該主題文章 */
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.theme-card{display:flex;flex-direction:column}
+.theme-card .en{font-size:30px}
+.theme-card .hook{flex:1}
+.theme-card .meta{margin-top:18px}
+.theme-card .progress{margin-left:0}
+.enter{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+.bar{height:4px;border-radius:999px;background:var(--accent-soft);margin-top:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.back{display:inline-block;color:var(--accent);font-weight:700;font-size:14px;
+  text-decoration:none;margin-bottom:22px}
+.back:hover{text-decoration:underline}
+.theme-head{text-align:center;margin-bottom:34px}
+.theme-head .en{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,5vw,38px);margin:0}
+.theme-head .zh-title{font-size:18px;font-weight:700;margin:8px 0 0;letter-spacing:.12em}
+.theme-head .hook{color:var(--muted);line-height:1.8;margin:12px auto 0;max-width:34em;font-size:15px}
+@media (max-width:640px){
+  .themes{grid-template-columns:1fr}
+  .theme-card .en{font-size:26px}
+}
