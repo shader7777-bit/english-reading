@@ -16,17 +16,18 @@
     <p class="lede">每天讀一回合，單字會在文章裡反覆相遇。<br>聽自然人聲朗讀，自己念、自己讀懂，再完成小測驗。</p>
   </header>
 
-  <main class="list" id="articleList"></main>
+  <main id="view"></main>
 
   <footer>進度保存在這台裝置的瀏覽器裡，換裝置不會同步。</footer>
 </div>
 
 <script>
-/* 文章登錄表：新增文章時在此加一筆，並同步 data/articles.json。
+/* 文章登錄表：新增文章時在此加一筆（themeId 對應下方 THEMES 主題），並同步 data/articles.json。
    progressKey 為該篇文章頁使用的 localStorage 進度鍵（已完成回合，-1 表示未開始）。 */
 const ARTICLES = [
   {
     slug: "wright-brothers",
+    themeId: "flight",
     title: "Wilbur and Orville Wright: The First Airplane",
     titleZh: "萊特兄弟：第一架飛機",
     hook: "只飛了 12 秒，卻讓人類從此離開地面。",
@@ -40,6 +41,7 @@ const ARTICLES = [
   },
   {
     slug: "robert-goddard",
+    themeId: "flight",
     title: "Robert Goddard: The Man Who Launched the First Liquid-Fuel Rocket",
     titleZh: "羅伯特・戈達德：發射第一枚液體燃料火箭的人",
     hook: "他的火箭只飛了 2.5 秒，報紙笑他想上月球——後來 NASA 用他的名字命名太空中心。",
@@ -53,6 +55,7 @@ const ARTICLES = [
   },
   {
     slug: "amelia-earhart",
+    themeId: "flight",
     title: "Amelia Earhart: The First Woman to Fly Alone Across the Atlantic",
     titleZh: "愛蜜莉亞・艾爾哈特：第一位獨自飛越大西洋的女性",
     hook: "她獨自飛越大西洋，後來在太平洋上空消失——她的飛機至今沒有被找到。",
@@ -66,6 +69,7 @@ const ARTICLES = [
   },
   {
     slug: "honeybee-dance",
+    themeId: "animals",
     title: "The Dance That Draws a Map",
     titleZh: "蜜蜂的八字舞：一支畫出地圖的舞",
     hook: "蜜蜂不會說話，卻能用一支舞告訴同伴：花在哪個方向、離家多遠。",
@@ -79,6 +83,7 @@ const ARTICLES = [
   },
   {
     slug: "ant-trails",
+    themeId: "animals",
     title: "The Invisible Road",
     titleZh: "螞蟻的氣味路徑：一條看不見的路",
     hook: "螞蟻不用說話，只要留下一條氣味，整個蟻群就知道食物在哪裡。",
@@ -92,6 +97,7 @@ const ARTICLES = [
   },
   {
     slug: "dolphin-whistles",
+    themeId: "animals",
     title: "Dolphins That Call Each Other by Name",
     titleZh: "海豚的哨聲名字：用聲音叫同伴",
     hook: "每隻瓶鼻海豚都有自己專屬的哨聲，聽到同伴模仿自己的哨聲，牠會回應——就像被叫了名字。",
@@ -105,18 +111,72 @@ const ARTICLES = [
   }
 ];
 
-function progressText(a) {
-  let done = -1;
+const THEMES = [
+  {
+    id: "flight",
+    title: "How Humans Learned to Fly",
+    titleZh: "飛行系列",
+    description: "從只飛 12 秒的第一架飛機，到火箭升空、獨自飛越大西洋。"
+  },
+  {
+    id: "animals",
+    title: "How Animals Talk",
+    titleZh: "動物怎麼說話",
+    description: "蜜蜂用舞畫地圖、螞蟻用氣味鋪路、海豚用哨聲叫同伴的名字。"
+  }
+];
+
+function completedRound(a) {
   try {
-    const v = Number(localStorage.getItem(a.progressKey));
-    if (Number.isFinite(v)) done = v;
-  } catch (e) { /* file:// 等環境可能無法讀取，顯示未開始 */ }
+    const raw = localStorage.getItem(a.progressKey);
+    if (raw === null) return -1;
+    const v = Number(raw);
+    if (Number.isFinite(v)) return Math.min(Math.max(v, -1), a.rounds - 1);
+  } catch (e) { /* file:// 等環境可能無法讀取，視為未開始 */ }
+  return -1;
+}
+
+function progressText(a) {
+  const done = completedRound(a);
   if (done >= a.rounds - 1) return "<b>✓ 全部完成</b>";
   if (done >= 0) return "已完成第 " + (done + 1) + " 回合 · 今日第 " + (done + 2) + " 回合";
   return "尚未開始 · 今日第 1 回合";
 }
 
-document.getElementById("articleList").innerHTML = ARTICLES.map(a => `
+function themeArticles(theme) {
+  return ARTICLES.filter(a => a.themeId === theme.id);
+}
+
+function themeProgress(theme) {
+  const arts = themeArticles(theme);
+  const totalRounds = arts.reduce((s, a) => s + a.rounds, 0);
+  const doneRounds = arts.reduce((s, a) => s + completedRound(a) + 1, 0);
+  const doneArticles = arts.filter(a => completedRound(a) >= a.rounds - 1).length;
+  return { count: arts.length, totalRounds, doneRounds, doneArticles };
+}
+
+function themeCard(theme) {
+  const p = themeProgress(theme);
+  const pct = p.totalRounds ? Math.round(p.doneRounds / p.totalRounds * 100) : 0;
+  const progress = p.doneRounds === 0
+    ? "尚未開始"
+    : "已完成 " + p.doneArticles + " / " + p.count + " 篇 · 已讀 " + p.doneRounds + " / " + p.totalRounds + " 回合";
+  return `
+  <a class="card theme-card" href="#${theme.id}">
+    <p class="en">${theme.title}</p>
+    <p class="zh-title">${theme.titleZh}</p>
+    <p class="hook">${theme.description}</p>
+    <div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+    <div class="meta">
+      <span class="tag">${p.count} 篇文章</span>
+      <span class="progress">${progress}</span>
+      <span class="enter">進入主題 →</span>
+    </div>
+  </a>`;
+}
+
+function articleCard(a) {
+  return `
   <a class="card" href="${a.path}">
     <p class="en">${a.title}</p>
     <p class="zh-title">${a.titleZh}</p>
@@ -128,7 +188,31 @@ document.getElementById("articleList").innerHTML = ARTICLES.map(a => `
       <span class="tag plain">${a.rounds} 回合 · 每回合 ${a.paragraphsPerRound} 段</span>
       <span class="progress">${progressText(a)}</span>
     </div>
-  </a>`).join("");
+  </a>`;
+}
+
+function render() {
+  const id = location.hash.replace(/^#/, "");
+  const theme = THEMES.find(t => t.id === id);
+  const view = document.getElementById("view");
+  if (!theme) {
+    document.title = "英文閱讀 · English Reading";
+    view.innerHTML = `<div class="themes">${THEMES.map(themeCard).join("")}</div>`;
+    return;
+  }
+  document.title = theme.titleZh + " · 英文閱讀";
+  view.innerHTML = `
+    <a class="back" href="#">← 所有主題</a>
+    <div class="theme-head">
+      <p class="en">${theme.title}</p>
+      <p class="zh-title">${theme.titleZh}</p>
+      <p class="hook">${theme.description}</p>
+    </div>
+    <div class="list">${themeArticles(theme).map(articleCard).join("")}</div>`;
+}
+
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+render();
 </script>
 </body>
 </html>
