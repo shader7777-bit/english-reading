@@ -77,3 +77,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:48px;line-
 #parent-clear-btn:disabled{opacity:.4;cursor:default}
 .sync-status{color:var(--muted);font-size:13px}
 footer .sync-status{margin-left:8px}
+
+/* 文章選單小照片：左圖右文，手機改上圖下文 */
+.article-card{display:flex;gap:22px;align-items:center}
+.card-thumb{flex:0 0 210px;width:210px;aspect-ratio:3/2;object-fit:cover;
+  border-radius:12px;border:1px solid var(--line);background:var(--accent-soft)}
+.card-main{flex:1;min-width:0}
+@media (max-width:640px){
+  .article-card{flex-direction:column;align-items:stretch;gap:16px}
+  .card-thumb{flex:none;width:100%;height:180px}
+}
