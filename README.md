@@ -70,3 +70,20 @@ data/articles.json          文章登錄表（與首頁 JS 陣列同步維護）
 Firestore rules 需同時允許英檢與閱讀兩份同步文件的 get/create/update
 （list/delete 拒絕、欄位與大小限制相同），其餘文件全部拒絕。
 測試：`node tools/sync_test.js`（在 english-reading 根目錄，不在站台資料夾內）。
+
+### 文章小照片來源
+
+文章選單卡片的小照片（`assets/thumbs/<slug>.jpg`，640×427）皆取自
+Wikimedia Commons，全部為公有領域（Public domain）：
+
+| 文章 | 檔案 | 作者／來源 |
+|---|---|---|
+| 萊特兄弟 | [First flight2.jpg](https://commons.wikimedia.org/wiki/File:First_flight2.jpg) | John T. Daniels |
+| 戈達德 | [Goddard and Rocket.jpg](https://commons.wikimedia.org/wiki/File:Goddard_and_Rocket.jpg) | Esther C. Goddard |
+| 愛蜜莉亞 | [Amelia Earhart standing under nose of her Lockheed Model 10-E Electra, small.jpg](https://commons.wikimedia.org/wiki/File:Amelia_Earhart_standing_under_nose_of_her_Lockheed_Model_10-E_Electra,_small.jpg) | Underwood & Underwood |
+| 蜜蜂八字舞 | [European honey bee extracts nectar.jpg](https://commons.wikimedia.org/wiki/File:European_honey_bee_extracts_nectar.jpg) | John Severns |
+| 螞蟻氣味路徑 | [Fire ants.jpg](https://commons.wikimedia.org/wiki/File:Fire_ants.jpg) | Wikimedia Commons（公有領域） |
+| 海豚哨聲 | [Tursiops truncatus 01.jpg](https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg) | NASA |
+
+新增文章時把小圖放 `assets/thumbs/<slug>.jpg`，並在 `index.html`
+登錄表加 `thumb` 與 `thumbAlt` 即可。
