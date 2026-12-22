@@ -1,0 +1,652 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dolphins That Call Each Other by Name｜海豚的哨聲名字：用聲音叫同伴</title>
+<style>
+:root{--article-size:20px}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;margin:0;background:#faf6ef;color:#292524}
+main{max-width:1260px;margin:0 auto;padding:8px 12px 36px}
+.topbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+h1{font-size:20px;margin:2px 0}.zh{font-size:18px;font-weight:800}.hook{color:#475569;font-size:15px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:8px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font-size:15px;padding:7px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
+button.primary{background:#0f766e;color:#fff;border-color:#0f766e}
+button:disabled{opacity:.4;cursor:default}
+#startBtn{font-size:20px;font-weight:800;padding:10px 34px;border-radius:12px}
+#sessionStatus{font-weight:700;color:#0f766e}
+.stepper{display:inline-flex;align-items:center;gap:5px}.stepper button{width:34px;height:34px;font-size:18px;padding:0}
+.stepper .val{min-width:46px;text-align:center;font-weight:700}
+.layout{display:grid;grid-template-columns:150px minmax(0,1fr) 300px;gap:14px;align-items:start}
+.side-left{grid-column:1;grid-row:1}.col-article{grid-column:2;grid-row:1/span 2}
+.side-right{grid-column:3;grid-row:1}.vocab-wrap{grid-column:3;grid-row:2}
+.side figure{margin:8px 0}
+.side img{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in}
+.side figcaption{color:#64748b;font-size:12px;margin-top:5px;line-height:1.5}
+aside.vocab{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+aside.vocab h2{margin:2px 0;font-size:19px}aside.vocab h3{margin:12px 0 4px;color:#475569;font-size:14px}
+.vocab-entry{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;margin:5px 0;padding:8px 11px}
+.vocab-entry .en{font-weight:700}.vocab-entry .zh2{color:#475569}
+.vocab-entry.flash{background:#fde68a;outline:3px solid #f59e0b}
+#article .para{margin:10px 0;padding:6px 8px;border-radius:10px;transition:background .4s,opacity .4s}
+#article .para p{font-family:Georgia,'Times New Roman',serif;font-size:var(--article-size);line-height:1.75;margin:2px 0}
+#article .para.guide-dim{opacity:.45}
+#article .para.guide-on{background:#fef3c7;outline:2px solid #f59e0b;opacity:1}
+.trans-toggle{font-size:13px;padding:3px 10px;border-radius:999px;color:#475569;margin:2px 0}
+.para-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.para-play{font-size:15px;line-height:1;width:30px;height:26px;padding:2px 0;border-radius:999px;color:#0f766e;border-color:#93c5fd;background:#eff6ff;margin:2px 0}
+.translation{background:#f8fafc;border-left:4px solid #93c5fd;border-radius:0 10px 10px 0;padding:8px 12px;margin:4px 0 6px;color:#334155;font-size:16px;line-height:1.7}
+.trans-sent{display:block;margin:3px 0}
+.translation mark{background:#fde68a;padding:0 2px;border-radius:4px;font-weight:800}
+.sentence{cursor:pointer;border-radius:6px;padding:1px 2px}.sentence:hover{background:#eef2ff}.sentence.playing{background:#fde68a}
+.word{color:#b45309;text-decoration:underline dotted;cursor:pointer;font-weight:600}
+.anyword{cursor:pointer;border-radius:4px}
+.anyword:hover{background:#e0e7ff}
+#article .para.para-done{opacity:.75}
+#article .para.para-done>p::before{content:"✓ ";color:#16a34a;font-weight:800}
+.para-inline{margin:8px 0 2px}
+.inline-check,.inline-flow{font-size:17px;font-weight:800;padding:10px 22px;border-radius:12px;background:#16a34a;color:#fff;border-color:#16a34a}
+.inline-flow{background:#0f766e;border-color:#0f766e}
+.sent-play{font-size:11px;line-height:1;width:22px;height:22px;padding:0;border-radius:999px;color:#0f766e;border-color:#93c5fd;background:#eff6ff;margin:0 3px 0 0;vertical-align:baseline}
+#wordTip{position:fixed;z-index:70;background:#fff;border:2px solid #93c5fd;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:8px 12px;width:240px;max-width:88vw}
+#wordTip .lk-form{font-size:20px;font-weight:800}
+#wordTip .lk-lemma{color:#475569;margin-left:6px;font-size:14px}
+#wordTip .lk-zh{font-size:17px;margin:4px 0}
+#wordTip .lk-core{display:inline-block;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:999px;padding:0 8px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle}
+#wordTip .lk-speak{font-size:14px;padding:3px 10px;border-radius:999px}
+#gloss{min-height:24px;color:#92400e;font-weight:700}
+#roundTitle{margin:2px 0 6px;font-size:20px}
+.prompt{font-size:28px;font-weight:800;margin:10px 0;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-size:18px;padding:11px 14px}
+.opt.correct{background:#dcfce7;border-color:#16a34a}.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.q{margin:16px 0}.small{color:#64748b;font-size:13px;word-break:break-all}.hidden{display:none!important}
+#practiceMsg,#quizMsg{font-weight:700;min-height:26px;margin:8px 0}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-box{background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.modal-box img{width:100%;border-radius:12px}
+.modal-box h2{margin-top:0}
+body.scroll-locked{overflow:hidden}
+body.vocab-locked main,body.vocab-locked #lightbox{visibility:hidden}
+#testModal.vocab-locked{background:#eef2f7}
+#testModal.quiz-mode .modal-box{max-width:1120px}
+.lock-note{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:8px 11px;font-weight:700;margin:8px 0}
+.quiz-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.quiz-article{border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:#f8fafc}
+.quiz-article h3{margin:2px 0 8px}
+.quiz-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.quiz-tab.active{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:800}
+#quizArticleText{position:relative;max-height:58vh;overflow:auto;padding-right:6px;outline:none}
+.quiz-evidence{background:#fde68a;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#quizProgress{font-weight:800;color:#0f766e;margin:4px 0 8px}
+.q-feedback{line-height:1.6}
+#quizArticleText:focus{outline:3px solid #93c5fd;border-radius:8px}
+#quizArticleText p{font-size:18px;line-height:1.65;margin:10px 0}
+.q-feedback{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fdba74;color:#7c2d12;font-weight:700}
+.q-feedback.right{background:#f0fdf4;border-color:#86efac;color:#14532d}
+.lookup-btn{margin-top:6px;background:#fff7ed;border-color:#fdba74;font-weight:800}
+@media (max-width:900px){
+ .layout{grid-template-columns:1fr 1fr;gap:10px}
+ .side figure{margin:4px 0}.side img{height:92px}
+ .side-left{grid-column:1;grid-row:1}.side-right{grid-column:2;grid-row:1}
+ .col-article{grid-column:1/span 2;grid-row:2}
+ .vocab-wrap{grid-column:1/span 2;grid-row:3}
+ aside.vocab{position:static;max-height:none}
+ .quiz-layout{grid-template-columns:1fr}
+ #quizArticleText{max-height:34vh}
+}
+.back-home{display:inline-block;margin:6px 0 2px;color:#0f766e;text-decoration:none;font-size:14px;font-weight:700}.back-home:hover{text-decoration:underline}
+</style></head><body><main>
+<a class="back-home" href="../index.html">← 英文閱讀</a>
+<div class="small" style="color:#0f766e;font-weight:700;margin:2px 0 0">動物怎麼說話 第 3 篇 · How Animals Talk</div>
+<div class="topbar"><span class="zh" id="titleZh"></span><h1 id="title"></h1><span class="hook" id="hook"></span></div>
+<section class="card" style="padding:10px 14px"><div class="controls">
+<button class="primary" id="startBtn">今日開始</button>
+<span id="sessionStatus"></span>
+<button id="pauseBtn">暫停／繼續</button><button id="stopBtn">停止</button>
+<span class="stepper">語速 <button id="rateDown" aria-label="語速減慢">−</button><span class="val" id="rateVal">0.80</span><button id="rateUp" aria-label="語速加快">+</button></span>
+<span class="stepper">字體 <button id="fontDown">A−</button><button id="fontUp">A+</button></span>
+<label class="small">單字發音人聲 <select id="voiceSel"></select></label>
+</div><div id="gloss"></div></section>
+<div class="layout">
+<div class="side side-left"><figure><img id="photo0" alt="" title="點選放大"><figcaption id="cap0"></figcaption></figure></div>
+<div class="col-article">
+<section class="card"><h2 id="roundTitle"></h2><div id="article"></div>
+<div class="controls"><span id="flowHint" class="small"></span></div></section>
+<div class="controls"><button id="prev">上一回合（瀏覽）</button><button id="next">下一回合（瀏覽）</button></div>
+</div>
+<div class="side side-right">
+<figure><img id="photo1" alt="" title="點選放大"><figcaption id="cap1"></figcaption></figure>
+</div>
+<div class="vocab-wrap"><aside class="card vocab" id="vocabCol"><h2>本文章單字</h2><div class="small">點單字播放發音。</div><div id="vocabList"></div></aside>
+</div>
+</div>
+<p class="small">來源：<span id="source"></span><br>改編自 Science News Explores（Dolphins name themselves）的資料，核心事實已多方查核（Science News Explores、Smithsonian Magazine、University of St Andrews、Woods Hole Oceanographic Institution 研究報導）。旁白為預先生成的自然人聲（Aria，64 kbps）；單字發音使用瀏覽器語音。照片點選可放大。</p>
+<p class="small">家長測試：<label>已完成回合 <select id="parentDone">
+<option value="-1">尚未開始</option><option value="0">第 1 回合</option><option value="1">第 2 回合</option><option value="2">全部完成</option>
+</select></label> <button id="resetBtn">重設進度</button></p>
+</main>
+
+<div class="modal hidden" id="lightbox"><div class="modal-box">
+<img id="lightImg" alt=""><p class="small" id="lightCap"></p>
+<button class="primary" id="lightClose">關閉</button></div></div>
+
+<div class="modal hidden" id="testModal" role="dialog" aria-modal="true"><div class="modal-box">
+<div id="practicePane"><h2>單字測驗（四選一）</h2>
+<div class="lock-note">🔒 測驗中鎖定：不能翻看文章或單字欄，靠記憶作答。答完 10 題才會解鎖。</div>
+<div class="small" id="practiceInfo"></div><div class="prompt" id="prompt"></div>
+<div id="options"></div><div id="practiceMsg"></div>
+<div class="controls"><button class="primary" id="practiceNext" disabled>下一題</button>
+<button id="replayWord">再聽一次</button><span id="practiceProgress"></span></div></div>
+<div id="startQuizPane" class="hidden"><h2>單字測驗完成</h2><p id="startQuizText"></p>
+<p class="small">準備好再自己按下面的按鈕，開始閱讀理解。</p>
+<button class="primary" id="startQuizBtn" style="font-size:19px;font-weight:800;padding:11px 30px">開始閱讀理解</button></div>
+<div id="quizPane" class="hidden"><h2>閱讀理解（3 題）</h2>
+<p class="small">每一回合出一題，一次答一題。左邊文章會先停在這一題的回合，也可以翻看其他回合找證據。</p>
+<div class="quiz-layout">
+<div class="quiz-article" id="quizArticle"><h3>回文章找證據</h3>
+<div class="quiz-tabs" id="quizTabs"></div>
+<div id="quizArticleText" tabindex="0" aria-label="文章內容，可捲動"></div></div>
+<div><div id="quizProgress"></div><div id="quiz"></div><div id="quizMsg"></div>
+<button class="primary hidden" id="quizNext">下一題</button></div>
+</div></div>
+<div id="donePane" class="hidden"><h2>今日完成 🎉</h2><p id="doneText"></p>
+<button class="primary" id="doneClose">關閉</button></div>
+</div></div>
+
+<div id="wordTip" class="hidden" role="tooltip" aria-label="單字查詢">
+<span class="lk-form" id="lkForm"></span><span class="lk-lemma" id="lkLemma"></span><span class="lk-core hidden" id="lkCore">核心單字</span>
+<div class="lk-zh" id="lkZh"></div>
+<button class="lk-speak" id="lkSpeak" aria-label="播放發音">🔊</button></div>
+
+<script>
+const DATA={"title": "Dolphins That Call Each Other by Name", "titleZh": "海豚的哨聲名字：用聲音叫同伴", "hook": "每隻瓶鼻海豚都有自己專屬的哨聲，聽到同伴模仿自己的哨聲，牠會回應——就像被叫了名字。", "source": "https://www.snexplores.org/article/dolphins-name-themselves", "rounds": [{"paragraphs": [[{"text": "Under the ocean surface, dolphins often cannot see each other well.", "zh": "在海面下，海豚常常看不清彼此。", "audio": "../audio/dolphin-whistles/r1-p1-s1.mp3"}, {"text": "But sound travels well through water.", "zh": "但聲音在水中傳得很遠、很清楚。", "audio": "../audio/dolphin-whistles/r1-p1-s2.mp3"}, {"text": "Bottlenose dolphins live in groups, so staying in touch matters.", "zh": "瓶鼻海豚群居生活，所以保持聯繫很重要。", "audio": "../audio/dolphin-whistles/r1-p1-s3.mp3"}, {"text": "Each dolphin has its own special whistle.", "zh": "每隻海豚都有自己專屬的哨聲。", "audio": "../audio/dolphin-whistles/r1-p1-s4.mp3"}], [{"text": "A young dolphin develops this whistle early in life.", "zh": "年幼的海豚在生命早期就會發展出這個哨聲。", "audio": "../audio/dolphin-whistles/r1-p2-s1.mp3"}, {"text": "It learns from sounds it hears, changing them into a pattern of rising and falling pitch.", "zh": "牠從聽到的聲音中學習，把它們變成一種音高起伏的模式。", "audio": "../audio/dolphin-whistles/r1-p2-s2.mp3"}, {"text": "Scientists call this pattern a signature whistle.", "zh": "科學家把這種模式叫做「標誌性哨聲」。", "audio": "../audio/dolphin-whistles/r1-p2-s3.mp3"}, {"text": "It is unique, and a dolphin may keep it for most of its life.", "zh": "它是獨一無二的，海豚可能會保留它大半輩子。", "audio": "../audio/dolphin-whistles/r1-p2-s4.mp3"}], [{"text": "When a dolphin makes its signature whistle, it is saying, in a way, \"I am here.\"", "zh": "當海豚發出自己的標誌性哨聲時，某種程度上牠是在說：「我在這裡。」", "audio": "../audio/dolphin-whistles/r1-p3-s1.mp3"}, {"text": "Others can recognize who is calling, even when they cannot see the caller.", "zh": "其他海豚即使看不到發聲者，也能認出是誰在叫。", "audio": "../audio/dolphin-whistles/r1-p3-s2.mp3"}, {"text": "That is why scientists describe the whistle as a name-like label.", "zh": "這就是為什麼科學家把這種哨聲形容為像名字一樣的標籤。", "audio": "../audio/dolphin-whistles/r1-p3-s3.mp3"}]]}, {"paragraphs": [[{"text": "Dolphins do not only whistle their own labels.", "zh": "海豚不只會吹自己的標籤哨聲。", "audio": "../audio/dolphin-whistles/r2-p1-s1.mp3"}, {"text": "Sometimes, one dolphin copies the signature whistle of another.", "zh": "有時，一隻海豚會模仿另一隻海豚的標誌性哨聲。", "audio": "../audio/dolphin-whistles/r2-p1-s2.mp3"}, {"text": "This copying happens most often between close partners, such as a mother and her calf, when separated.", "zh": "這種模仿似乎最常發生在親近的夥伴之間，例如母海豚和牠的幼崽被分開的時候。", "audio": "../audio/dolphin-whistles/r2-p1-s3.mp3"}, {"text": "It is a way of calling that one dolphin, not the whole group.", "zh": "這是呼叫那一隻海豚的方式，而不是呼叫整個群體。", "audio": "../audio/dolphin-whistles/r2-p1-s4.mp3"}], [{"text": "Researchers in Scotland tested this idea with wild bottlenose dolphins.", "zh": "蘇格蘭的研究人員用野生瓶鼻海豚測試了這個想法。", "audio": "../audio/dolphin-whistles/r2-p2-s1.mp3"}, {"text": "They recorded signature whistles, then played copies back through an underwater speaker.", "zh": "他們錄下標誌性哨聲，再透過水下喇叭播放模仿的版本。", "audio": "../audio/dolphin-whistles/r2-p2-s2.mp3"}, {"text": "Sometimes it matched a dolphin in the group, and sometimes it came from an unfamiliar dolphin far away.", "zh": "有時播放的是群體中某隻海豚的哨聲，有時則是遠方陌生海豚的哨聲。", "audio": "../audio/dolphin-whistles/r2-p2-s3.mp3"}], [{"text": "When dolphins heard a copy of their own whistle, they often whistled the same pattern back.", "zh": "當海豚聽到自己哨聲的模仿時，牠們常常會回吹同樣的模式。", "audio": "../audio/dolphin-whistles/r2-p3-s1.mp3"}, {"text": "Some even swam toward the speaker.", "zh": "有些甚至朝喇叭游過去。", "audio": "../audio/dolphin-whistles/r2-p3-s2.mp3"}, {"text": "Unfamiliar whistles usually brought no answer.", "zh": "陌生的哨聲通常得不到回應。", "audio": "../audio/dolphin-whistles/r2-p3-s3.mp3"}, {"text": "The result suggests that dolphins treat the whistle as a label for one individual.", "zh": "這個結果顯示，海豚把哨聲當作某一個個體的標籤。", "audio": "../audio/dolphin-whistles/r2-p3-s4.mp3"}]]}, {"paragraphs": [[{"text": "Signature whistles may also help dolphins introduce themselves.", "zh": "標誌性哨聲也可能幫助海豚介紹自己。", "audio": "../audio/dolphin-whistles/r3-p1-s1.mp3"}, {"text": "When two groups meet at sea, they often exchange these whistles.", "zh": "當兩個群體在海上相遇時，牠們常常交換這些哨聲。", "audio": "../audio/dolphin-whistles/r3-p1-s2.mp3"}, {"text": "It may be like saying, \"This is who I am,\" before swimming together.", "zh": "這有點像在兩個群體一起游之前，先說：「這就是我。」", "audio": "../audio/dolphin-whistles/r3-p1-s3.mp3"}], [{"text": "Whistles are only part of a dolphin's sound world.", "zh": "哨聲只是海豚聲音世界的一部分。", "audio": "../audio/dolphin-whistles/r3-p2-s1.mp3"}, {"text": "Dolphins also make clicks and listen for the echoes.", "zh": "海豚也會發出喀噠聲，並聆聽回聲。", "audio": "../audio/dolphin-whistles/r3-p2-s2.mp3"}, {"text": "These echoes help them locate fish and find their way in dark or cloudy water.", "zh": "這些回聲幫助牠們定位魚群，並在黑暗或混濁的水中找到方向。", "audio": "../audio/dolphin-whistles/r3-p2-s3.mp3"}, {"text": "Whistles, by contrast, help them keep social contact.", "zh": "相較之下，哨聲幫助牠們保持社交聯繫。", "audio": "../audio/dolphin-whistles/r3-p2-s4.mp3"}], [{"text": "Scientists are careful not to call this a human-like language.", "zh": "科學家很謹慎，不把這稱為像人類一樣的語言。", "audio": "../audio/dolphin-whistles/r3-p3-s1.mp3"}, {"text": "A name-like whistle is not a sentence, and much is still unknown.", "zh": "像名字一樣的哨聲不是句子，而且海豚溝通還有很多未知之處。", "audio": "../audio/dolphin-whistles/r3-p3-s2.mp3"}, {"text": "Still, a single sound can carry identity through the water, from one dolphin to another.", "zh": "儘管如此，一個聲音就能透過水，把身分訊息從一隻海豚傳給另一隻。", "audio": "../audio/dolphin-whistles/r3-p3-s3.mp3"}]]}], "vocab": [[{"en": "dolphin", "zh": "海豚", "forms": ["dolphin", "dolphins"]}, {"en": "whistle", "zh": "哨聲；吹哨", "forms": ["whistle", "whistles"]}, {"en": "signature", "zh": "標誌性的；signature whistle 標誌性哨聲", "forms": ["signature"]}, {"en": "unique", "zh": "獨一無二的", "forms": ["unique"]}, {"en": "develop", "zh": "發展出；形成", "forms": ["develops"]}, {"en": "pattern", "zh": "模式；圖案", "forms": ["pattern"]}, {"en": "recognize", "zh": "認出；辨認", "forms": ["recognize"]}, {"en": "label", "zh": "標籤；標記", "forms": ["label", "labels"]}, {"en": "group", "zh": "群體", "forms": ["group", "groups"]}, {"en": "ocean", "zh": "海洋", "forms": ["ocean"]}], [{"en": "copy", "zh": "模仿；複製", "forms": ["copy", "copies", "copying"]}, {"en": "separate", "zh": "分開的", "forms": ["separated"]}, {"en": "calf", "zh": "幼崽（海豚寶寶）", "forms": ["calf"]}, {"en": "record", "zh": "錄下；記錄", "forms": ["recorded"]}, {"en": "speaker", "zh": "喇叭", "forms": ["speaker"]}, {"en": "result", "zh": "結果", "forms": ["result"]}, {"en": "unfamiliar", "zh": "陌生的；不熟悉的", "forms": ["unfamiliar"]}, {"en": "answer", "zh": "回答；回應", "forms": ["answer"]}, {"en": "individual", "zh": "個體", "forms": ["individual"]}, {"en": "test", "zh": "測試", "forms": ["tested"]}], [{"en": "introduce", "zh": "介紹", "forms": ["introduce"]}, {"en": "exchange", "zh": "交換", "forms": ["exchange"]}, {"en": "click", "zh": "喀噠聲", "forms": ["clicks"]}, {"en": "echo", "zh": "回聲", "forms": ["echoes"]}, {"en": "locate", "zh": "定位；找到位置", "forms": ["locate"]}, {"en": "contact", "zh": "聯繫；接觸", "forms": ["contact"]}, {"en": "language", "zh": "語言", "forms": ["language"]}, {"en": "identity", "zh": "身分", "forms": ["identity"]}, {"en": "social", "zh": "社交的；群居的", "forms": ["social"]}, {"en": "scientist", "zh": "科學家", "forms": ["scientists"]}]], "glossary": {"a": {"lemma": "a", "zh": "一個；一"}, "also": {"lemma": "also", "zh": "也"}, "am": {"lemma": "be", "zh": "是；I am here 我在這裡"}, "an": {"lemma": "an", "zh": "一個"}, "and": {"lemma": "and", "zh": "和；而且"}, "answer": {"lemma": "answer", "zh": "回答；回應", "core": "answer"}, "are": {"lemma": "be", "zh": "是"}, "as": {"lemma": "as", "zh": "當作；such as 例如"}, "at": {"lemma": "at", "zh": "在；at sea 在海上"}, "away": {"lemma": "away", "zh": "遠離；far away 遠方"}, "back": {"lemma": "back", "zh": "回來；回吹"}, "be": {"lemma": "be", "zh": "是；成為"}, "before": {"lemma": "before", "zh": "在……之前"}, "between": {"lemma": "between", "zh": "在……之間"}, "bottlenose": {"lemma": "bottlenose", "zh": "瓶鼻的（瓶鼻海豚）"}, "brought": {"lemma": "bring", "zh": "帶來；得到"}, "by": {"lemma": "by", "zh": "by contrast 相較之下"}, "call": {"lemma": "call", "zh": "呼叫"}, "caller": {"lemma": "caller", "zh": "發聲者；呼叫者"}, "calling": {"lemma": "call", "zh": "在呼叫"}, "calf": {"lemma": "calf", "zh": "幼崽", "core": "calf"}, "can": {"lemma": "can", "zh": "能夠"}, "cannot": {"lemma": "can", "zh": "不能"}, "careful": {"lemma": "careful", "zh": "謹慎的"}, "carry": {"lemma": "carry", "zh": "傳送；攜帶"}, "clicks": {"lemma": "click", "zh": "喀噠聲", "core": "click"}, "close": {"lemma": "close", "zh": "親近的"}, "cloudy": {"lemma": "cloudy", "zh": "混濁的"}, "contact": {"lemma": "contact", "zh": "聯繫", "core": "contact"}, "contrast": {"lemma": "contrast", "zh": "對比；by contrast 相較之下"}, "copies": {"lemma": "copy", "zh": "模仿的版本；複製品", "core": "copy"}, "copy": {"lemma": "copy", "zh": "模仿；複製", "core": "copy"}, "copying": {"lemma": "copy", "zh": "模仿", "core": "copy"}, "dark": {"lemma": "dark", "zh": "黑暗的"}, "describe": {"lemma": "describe", "zh": "形容；描述"}, "develops": {"lemma": "develop", "zh": "發展出；形成", "core": "develop"}, "do": {"lemma": "do", "zh": "助動詞"}, "dolphin": {"lemma": "dolphin", "zh": "海豚", "core": "dolphin"}, "dolphins": {"lemma": "dolphin", "zh": "海豚（複數）", "core": "dolphin"}, "each": {"lemma": "each", "zh": "每一隻"}, "early": {"lemma": "early", "zh": "早期"}, "echoes": {"lemma": "echo", "zh": "回聲", "core": "echo"}, "even": {"lemma": "even", "zh": "甚至"}, "exchange": {"lemma": "exchange", "zh": "交換", "core": "exchange"}, "falling": {"lemma": "fall", "zh": "下降的"}, "far": {"lemma": "far", "zh": "遠"}, "find": {"lemma": "find", "zh": "找到"}, "fish": {"lemma": "fish", "zh": "魚"}, "for": {"lemma": "for", "zh": "為了；代表"}, "from": {"lemma": "from", "zh": "從"}, "group": {"lemma": "group", "zh": "群體", "core": "group"}, "groups": {"lemma": "group", "zh": "群體（複數）", "core": "group"}, "has": {"lemma": "have", "zh": "有"}, "heard": {"lemma": "hear", "zh": "聽到"}, "hears": {"lemma": "hear", "zh": "聽到"}, "help": {"lemma": "help", "zh": "幫助"}, "here": {"lemma": "here", "zh": "這裡"}, "human": {"lemma": "human", "zh": "人類的"}, "i": {"lemma": "I", "zh": "我"}, "identity": {"lemma": "identity", "zh": "身分", "core": "identity"}, "in": {"lemma": "in", "zh": "在……裡"}, "individual": {"lemma": "individual", "zh": "個體", "core": "individual"}, "introduce": {"lemma": "introduce", "zh": "介紹", "core": "introduce"}, "is": {"lemma": "be", "zh": "是"}, "it": {"lemma": "it", "zh": "它；這"}, "its": {"lemma": "its", "zh": "它的"}, "keep": {"lemma": "keep", "zh": "保留；保持"}, "label": {"lemma": "label", "zh": "標籤", "core": "label"}, "labels": {"lemma": "label", "zh": "標籤（複數）", "core": "label"}, "language": {"lemma": "language", "zh": "語言", "core": "language"}, "learns": {"lemma": "learn", "zh": "學習"}, "life": {"lemma": "life", "zh": "生命；一生"}, "like": {"lemma": "like", "zh": "像；human-like 像人類的；name-like 像名字的"}, "listen": {"lemma": "listen", "zh": "聆聽"}, "live": {"lemma": "live", "zh": "生活；居住"}, "locate": {"lemma": "locate", "zh": "定位；找到", "core": "locate"}, "makes": {"lemma": "make", "zh": "發出；做出"}, "matched": {"lemma": "match", "zh": "與……相符"}, "matters": {"lemma": "matter", "zh": "重要"}, "may": {"lemma": "may", "zh": "可能"}, "meet": {"lemma": "meet", "zh": "相遇"}, "most": {"lemma": "most", "zh": "最；most of 大部分"}, "mother": {"lemma": "mother", "zh": "母親"}, "much": {"lemma": "much", "zh": "很多"}, "name": {"lemma": "name", "zh": "名字；name-like 像名字的"}, "no": {"lemma": "no", "zh": "沒有"}, "not": {"lemma": "not", "zh": "不"}, "ocean": {"lemma": "ocean", "zh": "海洋", "core": "ocean"}, "of": {"lemma": "of", "zh": "……的"}, "often": {"lemma": "often", "zh": "常常"}, "one": {"lemma": "one", "zh": "一隻；一個"}, "only": {"lemma": "only", "zh": "只；僅僅"}, "or": {"lemma": "or", "zh": "或"}, "other": {"lemma": "other", "zh": "其他的"}, "own": {"lemma": "own", "zh": "自己的"}, "part": {"lemma": "part", "zh": "一部分"}, "partners": {"lemma": "partner", "zh": "夥伴"}, "pattern": {"lemma": "pattern", "zh": "模式", "core": "pattern"}, "pitch": {"lemma": "pitch", "zh": "音高"}, "played": {"lemma": "play", "zh": "播放"}, "recognize": {"lemma": "recognize", "zh": "認出", "core": "recognize"}, "recorded": {"lemma": "record", "zh": "錄下", "core": "record"}, "researchers": {"lemma": "researcher", "zh": "研究人員"}, "result": {"lemma": "result", "zh": "結果", "core": "result"}, "rising": {"lemma": "rise", "zh": "上升的"}, "same": {"lemma": "same", "zh": "同樣的"}, "saying": {"lemma": "say", "zh": "說"}, "scientists": {"lemma": "scientist", "zh": "科學家", "core": "scientist"}, "scotland": {"lemma": "Scotland", "zh": "蘇格蘭"}, "sea": {"lemma": "sea", "zh": "海；at sea 在海上"}, "sentence": {"lemma": "sentence", "zh": "句子"}, "separated": {"lemma": "separate", "zh": "被分開的", "core": "separate"}, "signature": {"lemma": "signature", "zh": "標誌性的", "core": "signature"}, "single": {"lemma": "single", "zh": "單一的"}, "social": {"lemma": "social", "zh": "社交的", "core": "social"}, "some": {"lemma": "some", "zh": "有些"}, "sometimes": {"lemma": "sometimes", "zh": "有時"}, "sound": {"lemma": "sound", "zh": "聲音"}, "sounds": {"lemma": "sound", "zh": "聲音（複數）"}, "speaker": {"lemma": "speaker", "zh": "喇叭", "core": "speaker"}, "special": {"lemma": "special", "zh": "特別的；專屬的"}, "staying": {"lemma": "stay", "zh": "保持"}, "still": {"lemma": "still", "zh": "仍然；儘管如此"}, "such": {"lemma": "such", "zh": "such as 例如"}, "suggests": {"lemma": "suggest", "zh": "顯示；暗示"}, "surface": {"lemma": "surface", "zh": "表面；海面"}, "swam": {"lemma": "swim", "zh": "游（過去式）"}, "tested": {"lemma": "test", "zh": "測試了", "core": "test"}, "that": {"lemma": "that", "zh": "那；that is why 這就是為什麼"}, "the": {"lemma": "the", "zh": "這／那（定冠詞）"}, "their": {"lemma": "their", "zh": "牠們的"}, "them": {"lemma": "them", "zh": "它們"}, "themselves": {"lemma": "themselves", "zh": "牠們自己"}, "then": {"lemma": "then", "zh": "然後"}, "these": {"lemma": "these", "zh": "這些"}, "they": {"lemma": "they", "zh": "牠們"}, "this": {"lemma": "this", "zh": "這；這個"}, "through": {"lemma": "through", "zh": "透過；穿過"}, "to": {"lemma": "to", "zh": "到；向；為了"}, "together": {"lemma": "together", "zh": "一起"}, "touch": {"lemma": "touch", "zh": "in touch 聯繫"}, "toward": {"lemma": "toward", "zh": "朝向"}, "travels": {"lemma": "travel", "zh": "傳播；傳送"}, "treat": {"lemma": "treat", "zh": "把……當作"}, "two": {"lemma": "two", "zh": "兩個"}, "under": {"lemma": "under", "zh": "在……下面"}, "underwater": {"lemma": "underwater", "zh": "水下的"}, "unfamiliar": {"lemma": "unfamiliar", "zh": "陌生的", "core": "unfamiliar"}, "unique": {"lemma": "unique", "zh": "獨一無二的", "core": "unique"}, "unknown": {"lemma": "unknown", "zh": "未知的"}, "usually": {"lemma": "usually", "zh": "通常"}, "way": {"lemma": "way", "zh": "方式；方向"}, "well": {"lemma": "well", "zh": "好；清楚地"}, "when": {"lemma": "when", "zh": "當……時"}, "who": {"lemma": "who", "zh": "誰"}, "whole": {"lemma": "whole", "zh": "整個的"}, "why": {"lemma": "why", "zh": "為什麼"}, "wild": {"lemma": "wild", "zh": "野生的"}, "world": {"lemma": "world", "zh": "世界"}, "young": {"lemma": "young", "zh": "年幼的"}, "whistle": {"lemma": "whistle", "zh": "哨聲", "core": "whistle"}, "whistles": {"lemma": "whistle", "zh": "哨聲（複數）", "core": "whistle"}, "whistled": {"lemma": "whistle", "zh": "吹哨；發出哨聲"}, "with": {"lemma": "with", "zh": "和；用"}, "but": {"lemma": "but", "zh": "但是"}, "came": {"lemma": "come", "zh": "來自"}, "idea": {"lemma": "idea", "zh": "想法"}, "into": {"lemma": "into", "zh": "變成；進入"}, "make": {"lemma": "make", "zh": "發出；做出"}, "another": {"lemma": "another", "zh": "另一隻"}, "dolphin's": {"lemma": "dolphin", "zh": "海豚的"}, "happens": {"lemma": "happen", "zh": "發生"}, "her": {"lemma": "her", "zh": "她的"}, "see": {"lemma": "see", "zh": "看見"}, "so": {"lemma": "so", "zh": "所以"}, "water": {"lemma": "water", "zh": "水"}, "swimming": {"lemma": "swim", "zh": "游泳"}, "changing": {"lemma": "change", "zh": "改變；變成"}, "others": {"lemma": "other", "zh": "其他海豚"}}, "photos": [{"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Anim1072_-_Flickr_-_NOAA_Photo_Library.jpg/960px-Anim1072_-_Flickr_-_NOAA_Photo_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20120106154641", "alt": "A pod of bottlenose dolphins swimming underwater", "caption": "一群瓶鼻海豚在水下游泳；看不清彼此時，哨聲能幫助牠們保持聯繫。Photo: NOAA Photo Library, via Wikimedia Commons, CC BY 2.0."}, {"src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Anim1069_-_Flickr_-_NOAA_Photo_Library.jpg/960px-Anim1069_-_Flickr_-_NOAA_Photo_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20120106154152", "alt": "A bottlenose dolphin jumping out of the water", "caption": "躍出水面的瓶鼻海豚。每隻都有自己專屬的標誌性哨聲。Photo: NOAA Photo Library, via Wikimedia Commons, CC BY 2.0."}], "questions": [{"q": "What is a signature whistle?", "options": ["A unique whistle pattern that identifies one dolphin", "A song all dolphins sing together", "A sound dolphins make only when they eat"], "answer": 0, "evidenceRound": 0, "evidencePara": 1, "evidenceSentences": [2, 3], "explain": "標誌性哨聲是每隻海豚獨一無二的哨聲模式，像名字一樣的標籤。"}, {"q": "In the Scotland experiment, what happened when dolphins heard a copy of their own whistle?", "options": ["They swam away and stayed silent", "They often whistled the same pattern back", "They copied the unfamiliar whistle"], "answer": 1, "evidenceRound": 1, "evidencePara": 2, "evidenceSentences": [0, 1], "explain": "聽到自己哨聲的模仿時，海豚常常回吹同樣的模式，有些甚至朝喇叭游去。"}, {"q": "How are whistles different from clicks?", "options": ["Whistles help dolphins keep social contact; clicks and echoes help them locate things", "Whistles are only for finding fish", "Clicks are names for each dolphin"], "answer": 0, "evidenceRound": 2, "evidencePara": 1, "evidenceSentences": [1, 2, 3], "explain": "喀噠聲的回聲幫助定位魚群和方向；哨聲則幫助保持社交聯繫。"}]};
+const $=id=>document.getElementById(id);
+let round=0,rate=0.8,fontSize=20;
+let sessionActive=false,target=0,mode='browse'; // guide | target
+let paraIdx=0,paraDone=false,checkTimer=null,paraListened=false,targetListening=false;
+let queue=[],playing=false,listenDone=false,listenOnComplete=null;
+let paraPlaying=false,paraPlayingEl=null;
+let practice=[],pIndex=0,pCorrect=0,pAnswered=false,quizIndex=0,quizCorrect=0,quizAnsweredCurrent=false,quizEvidenceShown=false;
+let vocabLocked=false,quizRound=0;
+$('title').textContent=DATA.title;$('titleZh').textContent=DATA.titleZh;$('hook').textContent=DATA.hook;$('source').textContent=DATA.source;
+DATA.photos.forEach((p,i)=>{const img=$('photo'+i);img.src=p.src;img.alt=p.alt;
+ $('cap'+i).textContent=p.caption.split('。')[0]+'。（點圖放大）';
+ img.onclick=()=>{$('lightImg').src=p.src;$('lightImg').alt=p.alt;$('lightCap').textContent=p.caption;
+  $('lightbox').classList.remove('hidden');};});
+$('lightClose').onclick=()=>$('lightbox').classList.add('hidden');
+$('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')$('lightbox').classList.add('hidden');});
+document.addEventListener('keydown',e=>{
+ if(vocabLocked){
+   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();return;}
+   if(e.key==='Tab'){
+     const focusables=[...$('practicePane').querySelectorAll('button:not(:disabled),[tabindex="-1"]')]
+       .filter(el=>el.offsetParent!==null);
+     if(!focusables.length){e.preventDefault();return;}
+     const first=focusables[0],last=focusables[focusables.length-1];
+     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+     else if(!$('practicePane').contains(document.activeElement)){e.preventDefault();first.focus();}
+   }
+   return;
+ }
+ if(e.key==='Escape'){$('lightbox').classList.add('hidden');closeLookup();}});
+$('testModal').addEventListener('click',e=>{
+ if(vocabLocked){e.preventDefault();e.stopPropagation();}});
+/* voices (word pronunciation) */
+function loadVoices(){if(!('speechSynthesis' in window))return;
+ const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en-us'));
+ const list=vs.length?vs:speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
+ $('voiceSel').innerHTML=list.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join('')||'<option>裝置預設英文人聲</option>';
+ $('voiceSel')._voices=list;const saved=localStorage.getItem('voiceName');
+ const idx=list.findIndex(v=>v.name===saved);
+ const pref=list.findIndex(v=>/natural|neural|google|microsoft|apple|samantha|aria|jenny/i.test(v.name));
+ $('voiceSel').value=idx>=0?idx:(pref>=0?pref:0);}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+$('voiceSel').onchange=()=>{const v=$('voiceSel')._voices&&$('voiceSel')._voices[$('voiceSel').value];
+ if(v)localStorage.setItem('voiceName',v.name);};
+function speakWord(text,onend){if(!('speechSynthesis' in window)){if(onend)onend();return;}
+ const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=Math.max(rate,0.7);
+ const v=$('voiceSel')._voices&&$('voiceSel')._voices[$('voiceSel').value];if(v)u.voice=v;
+ u.onend=()=>onend&&onend();u.onerror=()=>onend&&onend();speechSynthesis.speak(u);}
+let speakSeq=0;
+function speakWordTwice(text){const seq=++speakSeq;
+ speakWord(text,()=>setTimeout(()=>{if(seq===speakSeq)speakWord(text);},350));}
+/* speed default 0.8, new key so old 0.85 does not persist */
+function setRate(r){rate=Math.min(1.3,Math.max(0.3,Math.round(r*100)/100));
+ $('rateVal').textContent=rate.toFixed(2);localStorage.setItem('rateV2',rate);
+ try{audioEl.playbackRate=rate;}catch(e){}
+ $('rateDown').disabled=rate<=0.3;$('rateUp').disabled=rate>=1.3;}
+$('rateDown').onclick=()=>setRate(rate-0.05);
+$('rateUp').onclick=()=>setRate(rate+0.05);
+setRate(parseFloat(localStorage.getItem('rateV2'))||0.8);
+function setFont(px){fontSize=Math.min(30,Math.max(15,px));
+ document.documentElement.style.setProperty('--article-size',fontSize+'px');
+ localStorage.setItem('articleFontSize',fontSize);}
+$('fontDown').onclick=()=>setFont(fontSize-1);
+$('fontUp').onclick=()=>setFont(fontSize+1);
+setFont(parseInt(localStorage.getItem('articleFontSize'),10)||20);
+/* narration audio */
+const audioEl=new Audio();audioEl.preload='auto';
+if('preservesPitch' in audioEl)audioEl.preservesPitch=true;
+if('webkitPreservesPitch' in audioEl)audioEl.webkitPreservesPitch=true;
+function stopAudio(){queue=[];playing=false;paraPlaying=false;paraPlayingEl=null;audioEl.pause();
+ audioEl.removeAttribute('src');audioEl.load();
+ document.querySelectorAll('.sentence.playing').forEach(e=>e.classList.remove('playing'));}
+function playQueue(items,onComplete){stopAudio();queue=items.slice();playing=true;
+ listenOnComplete=onComplete||null;nextInQueue();}
+function nextInQueue(){if(!playing)return;
+ if(!queue.length){playing=false;
+   document.querySelectorAll('.sentence.playing').forEach(e=>e.classList.remove('playing'));
+   const cb=listenOnComplete;listenOnComplete=null;if(cb)cb();return;}
+ const it=queue.shift();
+ document.querySelectorAll('.sentence.playing').forEach(e=>e.classList.remove('playing'));
+ it.el.classList.add('playing');
+ audioEl.src=it.src;audioEl.playbackRate=rate;
+ if('preservesPitch' in audioEl)audioEl.preservesPitch=true;
+ audioEl.onended=()=>nextInQueue();
+ audioEl.onerror=()=>nextInQueue();
+ audioEl.play().catch(()=>nextInQueue());}
+/* Paragraph playback (review / self-review / browse only).
+   Listening to a paragraph never marks it done, never skips the
+   5-second check delay, and never advances the guidance. */
+function stopParaAudio(){if(paraPlaying)stopAudio();}
+function updateParaPlayButtons(){
+ const busy=(mode==='target'&&targetListening);
+ document.querySelectorAll('.para-play,.sent-play').forEach(btn=>{
+   btn.disabled=busy;});}
+function playParagraph(paraEl){
+ if(!paraEl||(mode==='target'&&targetListening))return;
+ const paras=[...document.querySelectorAll('#article .para')];
+ /* In target mode, pressing 🔊 on the current not-yet-listened paragraph
+    (e.g. after Stop) restarts its official listening. */
+ if(mode==='target'&&paras[paraIdx]===paraEl&&!paraListened&&!paraDone){
+   startTargetListen();return;}
+ const items=[...paraEl.querySelectorAll('.sentence')]
+   .map(el=>({el,src:el.dataset.audio}));
+ if(!items.length)return;
+ playQueue(items,()=>{paraPlaying=false;paraPlayingEl=null;});
+ paraPlaying=true;paraPlayingEl=paraEl;}
+function playSentence(sentEl){
+ if(!sentEl||(mode==='target'&&targetListening))return;
+ /* Sentence replay in target mode only after this paragraph was listened. */
+ if(mode==='target'&&!paraListened)return;
+ stopParaAudio();
+ playQueue([{el:sentEl,src:sentEl.dataset.audio}],
+   ()=>{paraPlaying=false;paraPlayingEl=null;});
+ paraPlaying=true;paraPlayingEl=sentEl.closest('.para');}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* vocab column */
+const formToEntry={};
+DATA.vocab.forEach((rnd,ri)=>rnd.forEach(entry=>entry.forms.forEach(f=>{
+ formToEntry[f.toLowerCase()]={entry,round:ri};})));
+function vocabId(en){return 'vocab-'+en.replace(/[^a-z0-9]+/gi,'-');}
+function renderVocab(){$('vocabList').innerHTML=DATA.vocab.map((rnd,ri)=>
+ `<h3>第 ${ri+1} 回合</h3>`+rnd.map(entry=>
+  `<button class="vocab-entry" id="${vocabId(entry.en)}" data-en="${esc(entry.en)}"><span class="en">${esc(entry.en)}</span><span class="zh2">${esc(entry.zh)}</span></button>`).join('')
+ ).join('');
+ document.querySelectorAll('.vocab-entry').forEach(el=>el.onclick=()=>{
+   stopParaAudio();speakWord(el.dataset.en);flashVocab(el.dataset.en,false);});}
+function flashVocab(en,scrollInside){const el=$(vocabId(en));if(!el)return;
+ document.querySelectorAll('.vocab-entry.flash').forEach(e=>e.classList.remove('flash'));
+ el.classList.add('flash');
+ if(scrollInside){const box=$('vocabCol');
+   if(box&&box.scrollHeight>box.clientHeight){
+     const er=el.getBoundingClientRect(),br=box.getBoundingClientRect();
+     box.scrollTop+=(er.top-br.top)-box.clientHeight/2+er.height/2;}}
+ setTimeout(()=>el.classList.remove('flash'),1800);}
+/* article: every word tappable for lookup; core words orange */
+function renderSentence(sent,si){
+ const re=/(D\.C\.|\d+(?:st|nd|rd|th)|[A-Za-z]+(?:['’][A-Za-z]+)?)/g;
+ const html=sent.text.split(re).map(part=>{
+   if(!part)return '';
+   if(/^(D\.C\.|\d+(?:st|nd|rd|th)|[A-Za-z]+(?:['’][A-Za-z]+)?)$/.test(part)){
+     const form=part.toLowerCase().replace(/’/g,"'");
+     const core=formToEntry[form];
+     return `<span class="anyword${core?' word':''}" data-form="${esc(form)}" data-display="${esc(part)}">${esc(part)}</span>`;
+   }
+   return esc(part);}).join('');
+ return `<span class="sentence" data-si="${si}" data-audio="${esc(sent.audio)}"><button type="button" class="sent-play" aria-label="聽這一句" title="聽這一句">▶</button>${html}</span>`;}
+/* any-word lookup card */
+let lkLemma='';
+function closeLookup(){$('wordTip').classList.add('hidden');}
+function expandTranslation(paraEl,si,glossZh){
+ if(!paraEl)return;
+ const trans=paraEl.querySelector('.translation');
+ const toggle=paraEl.querySelector('.trans-toggle');
+ if(!trans)return;
+ trans.classList.remove('hidden');
+ if(toggle)toggle.textContent='收起中文翻譯';
+ /* reset previous marks, then highlight corresponding Chinese meaning */
+ trans.querySelectorAll('.trans-sent').forEach(el=>{
+   el.innerHTML=esc(el.dataset.zh);});
+ const target=trans.querySelector(`.trans-sent[data-si="${si}"]`);
+ if(!target||!glossZh)return;
+ const zh=target.dataset.zh;
+ const candidates=[glossZh]
+   .concat(glossZh.split(/[；、]/))
+   .map(s=>s.replace(/（[^）]*）/g,'').trim())
+   .filter(s=>s.length>=1)
+   .sort((a,b)=>b.length-a.length);
+ for(const cand of candidates){
+   const idx=zh.indexOf(cand);
+   if(idx>=0){
+     target.innerHTML=esc(zh.slice(0,idx))+'<mark>'+esc(cand)+'</mark>'+esc(zh.slice(idx+cand.length));
+     break;}}}
+function openLookup(form,display,wordEl){
+ const g=(DATA.glossary||{})[form];
+ const lemma=g?g.lemma:form;
+ lkLemma=lemma;
+ $('lkForm').textContent=display;
+ $('lkLemma').textContent=lemma!==form?('原形：'+lemma):'';
+ $('lkZh').textContent=g?g.zh:'（此字尚未收錄）';
+ const core=g&&g.core;
+ $('lkCore').classList.toggle('hidden',!core);
+ const tip=$('wordTip');tip.classList.remove('hidden');
+ if(wordEl){const r=wordEl.getBoundingClientRect();
+   tip.style.visibility='hidden';tip.style.left='0px';tip.style.top='0px';
+   const tw=tip.offsetWidth,th=tip.offsetHeight;
+   let left=Math.min(Math.max(8,r.left),window.innerWidth-tw-8);
+   let top=r.bottom+8;
+   if(top+th>window.innerHeight-8)top=Math.max(8,r.top-th-8);
+   tip.style.left=left+'px';tip.style.top=top+'px';
+   tip.style.visibility='visible';}
+ stopParaAudio(); /* avoid overlap with paragraph narration */
+ speakWord(lemma==='d.c.'?'D C':lemma);
+ if(wordEl){
+   const sentEl=wordEl.closest('.sentence');
+   const paraEl=wordEl.closest('.para');
+   if(sentEl&&paraEl)expandTranslation(paraEl,sentEl.dataset.si,g?g.zh:'');}
+ if(core)flashVocab(core,true);
+ $('gloss').textContent=display+'：'+(g?g.zh:'');}
+$('lkSpeak').onclick=e=>{e.stopPropagation();stopParaAudio();
+ speakWord(lkLemma==='d.c.'?'D C':lkLemma);};
+document.addEventListener('click',e=>{
+ if(!$('wordTip').contains(e.target)&&!e.target.closest('.anyword'))closeLookup();});
+window.addEventListener('scroll',()=>closeLookup(),{passive:true});
+window.addEventListener('resize',()=>closeLookup());
+function render(){stopAudio();targetListening=false;clearGuide();clearCheckTimer();closeLookup();
+ $('roundTitle').textContent=`第 ${round+1} 回合／共 ${DATA.rounds.length} 回合`;
+ $('article').innerHTML=DATA.rounds[round].paragraphs.map(p=>
+   '<div class="para"><p>'+p.map((si2,si)=>renderSentence(si2,si)).join(' ')+'</p>'
+   +'<div class="para-actions"><button type="button" class="para-play" aria-label="聽這段" title="聽這段">🔊</button>'
+   +'<button type="button" class="trans-toggle">顯示中文翻譯</button></div>'
+   +'<div class="para-inline hidden"></div>'
+   +'<div class="translation hidden">'
+   +p.map((sent,si)=>`<span class="trans-sent" data-si="${si}" data-zh="${esc(sent.zh||'')}">${esc(sent.zh||'')}</span>`).join('')
+   +'</div></div>').join('');
+ document.querySelectorAll('.para-play').forEach(btn=>btn.onclick=()=>{
+   playParagraph(btn.closest('.para'));});
+ document.querySelectorAll('.sent-play').forEach(btn=>btn.onclick=e=>{
+   e.stopPropagation();playSentence(btn.closest('.sentence'));});
+ updateParaPlayButtons();
+ document.querySelectorAll('.trans-toggle').forEach(btn=>btn.onclick=()=>{
+   const trans=btn.closest('.para').querySelector('.translation');
+   const opening=trans.classList.contains('hidden');
+   trans.classList.toggle('hidden',!opening);
+   btn.textContent=opening?'收起中文翻譯':'顯示中文翻譯';});
+ document.querySelectorAll('.anyword').forEach(el=>el.onclick=e=>{e.stopPropagation();
+   openLookup(el.dataset.form,el.dataset.display,el);});
+ $('prev').disabled=sessionActive||round===0;
+ $('next').disabled=sessionActive||round===DATA.rounds.length-1;
+ if(!sessionActive){
+   $('flowHint').textContent='按「今日開始」自動導讀；也可手動瀏覽各回合。';}}
+/* progress */
+function completedRound(){const v=Number(localStorage.getItem('dolphinCompletedRoundV1'));
+ return Number.isFinite(v)?Math.min(Math.max(v,-1),DATA.rounds.length-1):-1;}
+function todayTarget(){return Math.min(completedRound()+1,DATA.rounds.length-1);}
+function refreshStatus(){const done=completedRound();target=todayTarget();
+ $('parentDone').value=String(done);
+ $('sessionStatus').textContent=done>=DATA.rounds.length-1
+   ?'已完成全部回合・今日複習第 '+(target+1)+' 回合'
+   :(done<0?'尚未開始・今日第 '+(target+1)+' 回合'
+          :'已完成第 '+(done+1)+' 回合・今日第 '+(target+1)+' 回合');}
+/* Inline controls: the primary action button always sits directly
+   under the currently lit paragraph, so no scrolling down is needed. */
+function clearGuide(){paraDone=false;
+ document.querySelectorAll('#article .para').forEach(p=>{
+   p.classList.remove('guide-on','guide-dim','para-done');
+   const slot=p.querySelector('.para-inline');
+   if(slot){slot.classList.add('hidden');slot.innerHTML='';}});}
+function paras(){return [...document.querySelectorAll('#article .para')];}
+function scrollParaIntoView(el){if(!el)return;
+ const y=el.getBoundingClientRect().top+window.scrollY-84;
+ window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+function lightPara(){const list=paras();
+ list.forEach((p,i)=>{p.classList.toggle('guide-on',i===paraIdx&&!paraDone);
+   p.classList.toggle('guide-dim',i>paraIdx);});
+ scrollParaIntoView(list[paraIdx]);}
+function clearCheckTimer(){if(checkTimer){clearInterval(checkTimer);checkTimer=null;}}
+function inlineSlot(){const list=paras();
+ return list[paraIdx]?list[paraIdx].querySelector('.para-inline'):null;}
+function showInlineButton(label,cls,onClick,disabled){
+ const slot=inlineSlot();if(!slot)return null;
+ slot.classList.remove('hidden');slot.innerHTML='';
+ const b=document.createElement('button');b.type='button';
+ b.className=cls;b.textContent=label;b.disabled=!!disabled;
+ if(onClick)b.onclick=onClick;
+ slot.appendChild(b);return b;}
+/* Anti-rush: check unlocks only after 5 seconds (guide: after lighting;
+   target: after paragraph listening finished). */
+function armInlineCheck(label,onCheck){clearCheckTimer();
+ let remain=5;
+ const btn=showInlineButton('請先念完…'+remain,'inline-check',null,true);
+ if(!btn)return;
+ checkTimer=setInterval(()=>{remain--;
+   if(remain>0){btn.textContent='請先念完…'+remain;return;}
+   clearCheckTimer();btn.disabled=false;btn.textContent=label;
+   btn.onclick=onCheck;},1000);}
+function finishRoundInline(){
+ paraDone=true;clearCheckTimer();
+ paras().forEach(p=>p.classList.remove('guide-on','guide-dim'));
+ if(mode==='guide'){
+   $('flowHint').textContent='本回合念完了，可以進下一回合。';
+   showInlineButton('進入下一回合','inline-flow',()=>{
+     if(sessionActive&&round<target){round++;enterRound();}});
+ }else{
+   $('flowHint').textContent='本回合完成。準備好就自己按「開始單字測驗」。';
+   showInlineButton('開始單字測驗','inline-flow',()=>{
+     if(sessionActive)openTest();});}
+ scrollParaIntoView(paras()[paraIdx]);}
+/* Review rounds: child reads aloud, check inline beside paragraph. */
+function startGuide(){mode='guide';paraIdx=0;paraDone=false;paraListened=false;
+ targetListening=false;updateParaPlayButtons();clearGuide();
+ $('flowHint').textContent='已讀過的回合請自己念出亮燈的段落，念完按段落旁的打勾；念不出來可按該段「🔊」或句首「▶」。';
+ lightPara();armGuideCheck();}
+function armGuideCheck(){
+ const last=paraIdx===paras().length-1;
+ armInlineCheck(last?'✓ 我念完了（最後一段）':'✓ 我念完了，下一段',()=>{
+   if(!sessionActive||paraDone||mode!=='guide')return;
+   stopParaAudio();closeLookup();
+   paras()[paraIdx].classList.add('para-done');
+   const slot=inlineSlot();if(slot){slot.classList.add('hidden');slot.innerHTML='';}
+   if(paraIdx<paras().length-1){paraIdx++;lightPara();armGuideCheck();}
+   else finishRoundInline();});}
+/* Target round: listen one paragraph, stop, child reads/understands,
+   checks inline, then next paragraph narration starts. */
+function startTarget(){mode='target';paraIdx=0;paraDone=false;clearGuide();
+ $('flowHint').textContent='今日新回合：逐段聆聽。每段聽完先自己念、讀懂，再按段落旁的打勾進下一段。';
+ lightPara();startTargetListen();}
+function startTargetListen(){
+ paraListened=false;targetListening=true;updateParaPlayButtons();
+ clearCheckTimer();
+ showInlineButton('聆聽中…','inline-check',null,true);
+ const paraEl=paras()[paraIdx];
+ const items=[...paraEl.querySelectorAll('.sentence')]
+   .map(el=>({el,src:el.dataset.audio}));
+ playQueue(items,()=>{
+   targetListening=false;paraListened=true;paraPlaying=false;paraPlayingEl=null;
+   updateParaPlayButtons();scrollParaIntoView(paraEl);
+   const last=paraIdx===paras().length-1;
+   armInlineCheck(last?'✓ 我讀懂了（最後一段）':'✓ 我讀懂了，下一段',()=>{
+     if(!sessionActive||paraDone||mode!=='target'||!paraListened)return;
+     stopParaAudio();closeLookup();
+     paras()[paraIdx].classList.add('para-done');
+     const slot=inlineSlot();if(slot){slot.classList.add('hidden');slot.innerHTML='';}
+     if(paraIdx<paras().length-1){paraIdx++;lightPara();startTargetListen();}
+     else finishRoundInline();});});
+ paraPlaying=true;paraPlayingEl=paraEl;}
+$('pauseBtn').onclick=()=>{
+ if(audioEl.src&&!audioEl.ended){audioEl.paused?audioEl.play():audioEl.pause();}};
+$('stopBtn').onclick=()=>{const wasTarget=sessionActive&&mode==='target'&&targetListening;
+ stopAudio();targetListening=false;updateParaPlayButtons();speakSeq++;
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ if(wasTarget&&!paraListened){
+   showInlineButton('已停止，按該段「🔊」重新聆聽','inline-check',null,true);
+   $('flowHint').textContent='已停止。按這一段的「🔊」完整聽完，才能打勾進下一段。';}};
+/* session flow */
+function enterRound(){render();
+ $('sessionStatus').textContent='進行中：第 '+(round+1)+' 回合／今日第 '+(target+1)+' 回合'
+   +(round<target?'（自己念，逐段打勾）':'（逐段聆聽）');
+ if(round<target)startGuide();else startTarget();}
+$('startBtn').onclick=()=>{refreshStatus();sessionActive=true;round=0;enterRound();};
+$('prev').onclick=()=>{if(!sessionActive&&round>0){round--;render();}};
+$('next').onclick=()=>{if(!sessionActive&&round<DATA.rounds.length-1){round++;render();}};
+$('parentDone').onchange=()=>{localStorage.setItem('dolphinCompletedRoundV1',$('parentDone').value);
+ sessionActive=false;mode='browse';refreshStatus();render();};
+$('resetBtn').onclick=()=>{localStorage.removeItem('dolphinCompletedRoundV1');
+ sessionActive=false;mode='browse';refreshStatus();round=0;render();};
+/* test popup */
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);}
+function buildPractice(){const current=DATA.vocab[target];
+ const earlier=DATA.vocab.slice(0,target).flat();
+ let targets=target===0?shuffle(current.slice()).slice(0,10)
+   :shuffle(shuffle(current.slice()).slice(0,7).concat(shuffle(earlier.slice()).slice(0,3)));
+ const pool=DATA.vocab.flat();
+ const dirs=shuffle(['en2zh','en2zh','en2zh','en2zh','en2zh','en2zh','zh2en','zh2en','zh2en','zh2en']);
+ return targets.map((entry,i)=>({entry,dir:dirs[i],
+   options:shuffle([entry].concat(shuffle(pool.filter(x=>x.en!==entry.en)).slice(0,3)))}));}
+function setBackgroundInert(on){const m=document.querySelector('main');
+ if('inert' in m)m.inert=on;
+ if(on)m.setAttribute('aria-hidden','true');else m.removeAttribute('aria-hidden');}
+function lockVocab(){vocabLocked=true;
+ document.body.classList.add('scroll-locked','vocab-locked');
+ document.documentElement.classList.add('scroll-locked');
+ $('testModal').classList.add('vocab-locked');
+ $('testModal').classList.remove('quiz-mode');
+ setBackgroundInert(true);}
+function unlockVocab(){vocabLocked=false;
+ document.body.classList.remove('vocab-locked');
+ $('testModal').classList.remove('vocab-locked');
+ setBackgroundInert(false);}
+function closeTestModal(){$('testModal').classList.add('hidden');
+ $('testModal').classList.remove('quiz-mode','vocab-locked');
+ document.body.classList.remove('scroll-locked','vocab-locked');
+ document.documentElement.classList.remove('scroll-locked');
+ vocabLocked=false;setBackgroundInert(false);}
+function openTest(){stopParaAudio();$('testModal').classList.remove('hidden');lockVocab();
+ $('practicePane').classList.remove('hidden');
+ $('quizPane').classList.add('hidden');$('donePane').classList.add('hidden');
+ $('startQuizPane').classList.add('hidden');
+ practice=buildPractice();pIndex=0;pCorrect=0;
+ $('practiceInfo').textContent=target===0
+  ?'10 題全是第 1 回合單字；英文選中文 6 題、中文選英文 4 題。英文題自動播放單字兩次。'
+  :`10 題：7 題第 ${target+1} 回合＋3 題前面回合；英文選中文 6 題、中文選英文 4 題。英文題自動播放單字兩次。`;
+ renderPracticeQ();}
+function renderPracticeQ(){pAnswered=false;const item=practice[pIndex];
+ $('practiceProgress').textContent=`第 ${pIndex+1}／${practice.length} 題（答對 ${pCorrect}）`;
+ $('practiceMsg').textContent='';$('practiceNext').disabled=true;
+ $('practiceNext').textContent=pIndex<practice.length-1?'下一題'
+   :(target===DATA.rounds.length-1?'完成單字測驗':'完成今日測驗');
+ $('replayWord').disabled=item.dir!=='en2zh';
+ const prompt=$('prompt');prompt.tabIndex=-1;
+ prompt.textContent=item.dir==='en2zh'?item.entry.en:item.entry.zh;
+ prompt.onclick=()=>{if(item.dir==='en2zh')speakWordTwice(item.entry.en);};
+ if(item.dir==='en2zh')setTimeout(()=>speakWordTwice(item.entry.en),250);
+ $('options').innerHTML='';
+ item.options.forEach(opt=>{const b=document.createElement('button');b.className='opt';
+  b.textContent=item.dir==='en2zh'?opt.zh:opt.en;
+  b.onclick=()=>{if(pAnswered)return;pAnswered=true;
+   const right=opt.en===item.entry.en;if(right)pCorrect++;
+   [...$('options').children].forEach((btn,j)=>{
+     if(item.options[j].en===item.entry.en)btn.classList.add('correct');
+     else if(btn===b)btn.classList.add('wrong');});
+   $('practiceMsg').textContent=(right?'答對了！':'正確答案是：')+' '+item.entry.en+'＝'+item.entry.zh;
+   $('practiceProgress').textContent=`第 ${pIndex+1}／${practice.length} 題（答對 ${pCorrect}）`;
+   $('replayWord').disabled=false;
+   if(item.dir==='zh2en')speakWordTwice(item.entry.en);
+   $('practiceNext').disabled=false;
+   setTimeout(()=>$('practiceNext').focus({preventScroll:true}),0);};
+  $('options').appendChild(b);});
+ setTimeout(()=>{if(vocabLocked)prompt.focus({preventScroll:true});},0);}
+$('replayWord').onclick=()=>{const item=practice[pIndex];if(!item)return;
+ if(item.dir==='zh2en'&&!pAnswered)return;speakWordTwice(item.entry.en);};
+$('practiceNext').onclick=()=>{if(pIndex<practice.length-1){pIndex++;renderPracticeQ();return;}
+ if(target===DATA.rounds.length-1){unlockVocab();
+   $('practicePane').classList.add('hidden');
+   $('startQuizText').textContent=`單字測驗答對 ${pCorrect}／${practice.length}。`;
+   $('startQuizPane').classList.remove('hidden');
+   setTimeout(()=>$('startQuizBtn').focus({preventScroll:true}),0);return;}
+ finishToday(`單字測驗答對 ${pCorrect}／${practice.length}。`);};
+function quizEvidenceItem(){return DATA.questions[quizIndex];}
+function renderQuizArticle(r){quizRound=Math.min(Math.max(r,0),DATA.rounds.length-1);
+ [...$('quizTabs').children].forEach((btn,i)=>{
+   btn.classList.toggle('active',i===quizRound);
+   btn.setAttribute('aria-selected',i===quizRound?'true':'false');});
+ const item=quizEvidenceItem();
+ const showEvidence=quizEvidenceShown&&item&&quizRound===item.evidenceRound;
+ $('quizArticleText').innerHTML='<h3>第 '+(quizRound+1)+' 回合</h3>'+
+   DATA.rounds[quizRound].paragraphs.map((p,pi)=>'<p>'+p.map((sent,si)=>{
+     const hl=showEvidence&&pi===item.evidencePara&&item.evidenceSentences.includes(si);
+     return '<span class="quiz-sent'+(hl?' quiz-evidence':'')+'" data-pi="'+pi+'" data-si="'+si+'">'+esc(sent.text)+'</span>';
+   }).join(' ')+'</p>').join('');
+ const box=$('quizArticleText');
+ if(showEvidence){const el=box.querySelector('.quiz-evidence');
+   if(el)box.scrollTop=Math.max(0,el.offsetTop-48);}
+ else box.scrollTop=0;}
+function renderQuizQuestion(){const item=DATA.questions[quizIndex];
+ quizAnsweredCurrent=false;quizEvidenceShown=false;
+ $('quizProgress').textContent=`第 ${quizIndex+1} 題／共 ${DATA.questions.length} 題（第 ${item.evidenceRound+1} 回合）`;
+ $('quizMsg').textContent='';
+ $('quizNext').classList.add('hidden');
+ $('quizNext').textContent=quizIndex<DATA.questions.length-1?'下一題':'完成';
+ renderQuizArticle(item.evidenceRound);
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<strong>${esc(item.q)}</strong>`;
+ const feedback=document.createElement('div');feedback.className='q-feedback hidden';
+ item.options.forEach((opt,oi)=>{const b=document.createElement('button');
+  b.type='button';b.className='opt';b.textContent=opt;
+  b.onclick=()=>{if(quizAnsweredCurrent)return;quizAnsweredCurrent=true;
+   const right=oi===item.answer;if(right)quizCorrect++;
+   [...d.querySelectorAll('.opt')].forEach((btn,j)=>{btn.disabled=true;
+     if(j===item.answer)btn.classList.add('correct');
+     else if(btn===b)btn.classList.add('wrong');});
+   quizEvidenceShown=true;renderQuizArticle(item.evidenceRound);
+   const evidenceText=item.evidenceSentences.map(si=>
+     DATA.rounds[item.evidenceRound].paragraphs[item.evidencePara][si].text).join(' ');
+   feedback.classList.remove('hidden');
+   feedback.classList.toggle('right',right);
+   feedback.innerHTML=(right?'答對了！':'答錯了。正確答案是：<strong>'+esc(item.options[item.answer])+'</strong>。')
+     +'<br>'+esc(item.explain)
+     +'<br>證據位置：第 '+(item.evidenceRound+1)+' 回合、第 '+(item.evidencePara+1)+' 段（左邊已黃色標記）：「'+esc(evidenceText)+'」';
+   $('quizProgress').textContent=`第 ${quizIndex+1} 題／共 ${DATA.questions.length} 題（答對 ${quizCorrect}）`;
+   if(quizIndex===DATA.questions.length-1)
+     $('quizMsg').textContent=`閱讀理解答對 ${quizCorrect}／${DATA.questions.length}。`;
+   $('quizNext').classList.remove('hidden');
+   setTimeout(()=>$('quizNext').focus({preventScroll:true}),0);};
+  d.appendChild(b);});
+ d.appendChild(feedback);
+ $('quiz').innerHTML='';$('quiz').appendChild(d);}
+function renderQuiz(){quizIndex=0;quizCorrect=0;
+ $('quizTabs').innerHTML='';
+ DATA.rounds.forEach((_,i)=>{const b=document.createElement('button');
+   b.className='quiz-tab';b.textContent='第 '+(i+1)+' 回合';b.type='button';
+   b.setAttribute('role','tab');
+   b.onclick=()=>renderQuizArticle(i);$('quizTabs').appendChild(b);});
+ renderQuizQuestion();}
+$('startQuizBtn').onclick=()=>{
+ $('startQuizPane').classList.add('hidden');
+ $('testModal').classList.add('quiz-mode');
+ $('quizPane').classList.remove('hidden');renderQuiz();};
+$('quizNext').onclick=()=>{if(!quizAnsweredCurrent)return;
+ if(quizIndex<DATA.questions.length-1){quizIndex++;renderQuizQuestion();return;}
+ finishToday(`單字測驗答對 ${pCorrect}／${practice.length}，閱讀理解答對 ${quizCorrect}／${DATA.questions.length}。本篇文章完成！`);};
+function finishToday(text){unlockVocab();$('testModal').classList.remove('quiz-mode');
+ const done=Math.max(completedRound(),target);
+ localStorage.setItem('dolphinCompletedRoundV1',done);
+ sessionActive=false;mode='browse';
+ $('practicePane').classList.add('hidden');$('quizPane').classList.add('hidden');
+ $('startQuizPane').classList.add('hidden');
+ $('donePane').classList.remove('hidden');$('doneText').textContent=text;
+ refreshStatus();render();}
+$('doneClose').onclick=()=>closeTestModal();
+renderVocab();refreshStatus();round=0;render();
+</script></body></html>
