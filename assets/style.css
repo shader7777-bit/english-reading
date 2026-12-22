@@ -58,3 +58,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:48px;line-
   .themes{grid-template-columns:1fr}
   .theme-card .en{font-size:26px}
 }
+
+/* 家長區（首頁底部，預設收起）與雲端同步狀態 */
+.parent-zone{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;
+  color:var(--muted);font-size:14px}
+.parent-zone summary{cursor:pointer;font-weight:700;color:var(--muted);
+  text-align:center;list-style:none}
+.parent-zone summary::-webkit-details-marker{display:none}
+.parent-note{line-height:1.7;margin:14px 0 10px}
+.parent-row{display:flex;align-items:center;gap:10px;padding:9px 4px;
+  border-bottom:1px solid var(--line);cursor:pointer}
+.parent-row input{width:18px;height:18px;flex:0 0 auto}
+.parent-title{flex:1;color:var(--ink)}
+.parent-progress{white-space:nowrap;font-size:13px}
+.parent-actions{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+#parent-clear-btn{font-size:15px;font-weight:700;padding:9px 20px;border-radius:10px;
+  border:1px solid #d6a3a3;background:#fff;color:#b91c1c;cursor:pointer}
+#parent-clear-btn:disabled{opacity:.4;cursor:default}
+.sync-status{color:var(--muted);font-size:13px}
+footer .sync-status{margin-left:8px}
