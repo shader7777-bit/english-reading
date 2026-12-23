@@ -390,7 +390,7 @@ function render(){stopAudio();targetListening=false;clearGuide();clearCheckTimer
  if(!sessionActive){
    $('flowHint').textContent='按「今日開始」自動導讀；也可手動瀏覽各回合。';}}
 /* progress */
-function completedRound(){const v=Number(localStorage.getItem('dolphinCompletedRoundV1'));
+function completedRound(){const raw=localStorage.getItem('dolphinCompletedRoundV1');if(raw===null)return -1;const v=Number(raw);
  return Number.isFinite(v)?Math.min(Math.max(v,-1),DATA.rounds.length-1):-1;}
 function todayTarget(){return Math.min(completedRound()+1,DATA.rounds.length-1);}
 function refreshStatus(){const done=completedRound();target=todayTarget();
